@@ -1,7 +1,8 @@
 # PLC26trabalho
 
-Compiler para Fortran 77.
-Implementado pelos alunos:
-Raquel Silva a108490
-Luís Ferreira a
-Henrique Correia a
+Instrucoes rapidas de utilizacao
+
+##Linha de comandos
+python fortran_compiler.py -o saida.vm --ir -0 programa.f 
+
+dps ajeitamos os nomes
