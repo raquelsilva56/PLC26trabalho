@@ -155,7 +155,10 @@ def t_error(t):
 
 lexer = lex.lex()
 
-
+'''
+ISTO É UM TESTE DO Q O STOR POS NO PROJETO
+SE QUISEREM TESTAR TIREM COMO COMENTARIO E RODEM QUE VAI DAR OS TOKENS Q TEM NESTE CODIGO
+OBRIGADO
 if __name__ == '__main__':
 
     codigo = """
@@ -182,3 +185,6 @@ END
 
     for tok in lexer:
         print(tok)
+
+
+'''
