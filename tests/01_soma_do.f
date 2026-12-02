@@ -1,0 +1,10 @@
+C     LEITURA E CICLO DO COM SOMA. ENTRADA: UM INTEIRO N
+      PROGRAM SOMADO
+      INTEGER N, I, SOMA
+      READ *, N
+      SOMA = 0
+      DO 10 I = 1, N
+         SOMA = SOMA + I
+   10 CONTINUE
+      PRINT *, SOMA
+      END

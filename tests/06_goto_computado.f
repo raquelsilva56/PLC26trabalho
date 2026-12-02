@@ -1,0 +1,12 @@
+C     GOTO COMPUTADO (ESPERADO: DOIS)
+      PROGRAM GOTOCP
+      INTEGER K
+      K = 2
+      GOTO (60, 70, 80) K
+   60 PRINT *, 'UM'
+      GOTO 90
+   70 PRINT *, 'DOIS'
+      GOTO 90
+   80 PRINT *, 'TRES'
+   90 CONTINUE
+      END

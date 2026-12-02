@@ -1,0 +1,7 @@
+C     IF LOGICO DE UMA SO INSTRUCAO. ENTRADA: UM INTEIRO N
+      PROGRAM IFLOG
+      INTEGER N
+      READ *, N
+      IF (N .LT. 0) PRINT *, 'NEG'
+      PRINT *, 'FIM'
+      END
