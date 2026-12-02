@@ -1,0 +1,3 @@
+analise lexica(feito)
+analise sintatica(raquel)
+analise semantica(luis)
