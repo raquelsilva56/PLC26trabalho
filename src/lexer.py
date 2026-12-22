@@ -121,8 +121,7 @@ def t_INT(t):
     return t
 
 def t_STRING(t):
-    r"""'(?:''|[^'])*'|"(?:\"\"|[^"])*" """
-
+    r"""'(?:''|[^'])*'|"(?:\"\"|[^"])*\""""
     return t
 
 def t_VAR(t):
@@ -131,6 +130,10 @@ def t_VAR(t):
     t.type = reservadas.get(t.value.lower(), 'VAR')
 
     return t
+
+def t_COMMENT_LINE(t):
+    r'^[cC*][^\n]*'
+    pass
 
 def t_COMMENT(t):
     r'![^\n]*'
@@ -153,34 +156,165 @@ def t_error(t):
 
     t.lexer.skip(1)
 
-lexer = lex.lex()
+lexer = lex.lex(reflags=lex.re.VERBOSE | lex.re.MULTILINE)
+
 
 
 if __name__ == '__main__':
 
     codigo = """
-PROGRAM FATORIAL
-INTEGER N, I, FAT
+! TESTE 1 - PROGRAMA SIMPLES
 
-PRINT *, 'Introduza um numero inteiro positivo:'
-READ *, N
+PROGRAM HELLO
+PRINT *, 'Ola, Mundo!'
+END
 
-FAT = 1
 
-DO 10 I = 1, N
-FAT = FAT * I
-10 CONTINUE
+! TESTE 2 - DECLARACOES E NUMEROS
 
-PRINT *, 'Fatorial de ', N, ': ', FAT
+PROGRAM TESTE_NUMEROS
+INTEGER N, I
+REAL X, Y
+
+N = 10
+I = 25
+X = 3.14
+Y = 2.5E3
 
 END
+
+
+! TESTE 3 - OPERADORES ARITMETICOS
+
+PROGRAM TESTE_ARITMETICA
+
+INTEGER A, B, C
+
+A = 10 + 5
+B = 20 - 3
+C = A * B
+A = C / 2
+B = A ** 2
+
+END
+
+
+! TESTE 4 - OPERADORES RELACIONAIS E LOGICOS
+
+PROGRAM TESTE_LOGICA
+
+LOGICAL A, B
+
+A = .TRUE.
+B = .FALSE.
+
+IF (A .AND. B) THEN
+    PRINT *, 'AND'
+ENDIF
+
+IF (A .OR. B) THEN
+    PRINT *, 'OR'
+ENDIF
+
+IF (.NOT. A) THEN
+    PRINT *, 'NOT'
+ENDIF
+
+IF (A .EQ. B) THEN
+    PRINT *, 'EQ'
+ENDIF
+
+IF (A .NE. B) THEN
+    PRINT *, 'NE'
+ENDIF
+
+IF (A .LT. B) THEN
+    PRINT *, 'LT'
+ENDIF
+
+IF (A .LE. B) THEN
+    PRINT *, 'LE'
+ENDIF
+
+IF (A .GT. B) THEN
+    PRINT *, 'GT'
+ENDIF
+
+IF (A .GE. B) THEN
+    PRINT *, 'GE'
+ENDIF
+
+END
+
+
+! TESTE 5 - CICLOS E SALTOS
+
+PROGRAM TESTE_CICLOS
+
+INTEGER I, N
+
+N = 10
+
+DO 20 I = 1, N
+    PRINT *, I
+20 CONTINUE
+
+GOTO 20
+
+END
+
+
+! TESTE 6 - CONDICOES IF, ELSE E ENDIF
+
+PROGRAM TESTE_CONDICOES
+
+INTEGER N
+
+N = 5
+
+IF (N .EQ. 5) THEN
+    PRINT *, 'Igual a cinco'
+ELSE
+    PRINT *, 'Diferente de cinco'
+ENDIF
+
+END
+
+
+! TESTE 7 - STRINGS
+
+PROGRAM TESTE_STRINGS
+
+PRINT *, 'Ola, Mundo!'
+PRINT *, "Teste de strings"
+PRINT *, 'Texto com ! no meio'
+
+END
+
+
+! TESTE 8 - MAIUSCULAS E MINUSCULAS
+
+program teste_minusculas
+
+integer numero
+logical resultado
+
+numero = 10
+resultado = .true.
+
+if (resultado .and. numero .gt. 5) then
+    print *, 'Funcionou'
+endif
+
+end
 """
 
+    lexer.lineno = 1
     lexer.input(codigo)
 
-    print("TOKENS ENCONTRADOS:")
+    print("========== TOKENS ENCONTRADOS ==========")
 
     for tok in lexer:
         print(tok)
 
-
+    print("========== FIM DOS TESTES ==========")
