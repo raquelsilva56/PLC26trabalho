@@ -1,3 +1,6 @@
 analise lexica(feito)
 analise sintatica(raquel)
-analise semantica(luis)
+analise semantica(luis) 
+tudo feito
+-parte do compilador e testes
+
