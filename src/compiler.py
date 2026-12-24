@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
-"""
-fortran_compiler.py - Compilador de Fortran 77 para a EWVM.
 
-Uso:  python3 fortran_compiler.py [-o saida.vm] programa.f
+"""
+compiler.py - Compilador de Fortran 77 para a EWVM.
+
+Uso:  python3 compiler.py [-o saida.vm] programa.f
 
 Fases: lexer -> parser (a análise semântica e a geração de código fazem-se
 nas ações do parser, como no calc.py do professor).
