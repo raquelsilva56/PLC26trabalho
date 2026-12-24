@@ -1,7 +1,0 @@
-C     CONCATENACAO DE STRINGS E LINHA DE CONTINUACAO (+ NA COLUNA 6)
-      PROGRAM STRCONT
-      CHARACTER*10 S
-      S = 'AB' // 'CD'
-      PRINT *, S,
-     +   'FIM'
-      END
